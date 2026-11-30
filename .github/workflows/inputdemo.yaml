@@ -14,4 +14,4 @@ jobs:
 
     steps:
       - name: Print Environment
-        run: echo "Selected environment: ${{ inputs.environment }}"
+        run: echo "the selction is env is ${{ inputs.environment }}"
