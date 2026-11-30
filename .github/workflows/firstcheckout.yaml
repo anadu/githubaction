@@ -16,8 +16,9 @@ jobs:
     steps:
       - name: Check out the code
         uses: actions/checkout@v4
+        
+      - name: print the name
         env:
           app_version: "prodt"
-      - name: print the name
         run: echo "the version is $app_version"
         
