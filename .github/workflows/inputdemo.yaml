@@ -6,7 +6,15 @@ on:
       environment:
         description: "Choose the environment"
         required: true
-        default: dev
+        type: choice
+        option:
+         - dev
+         - qa
+         - prod
+       default: dev
+
+    arifact_tag:
+      description: "chpoose the tag"
 
 jobs:
   display-input:
@@ -14,4 +22,4 @@ jobs:
 
     steps:
       - name: Print Environment
-        run: echo "the selction is env is ${{ inputs.environment }}"
+        run: echo "the selction is arficat tag is ${{inputs.arifact_tag }} env is ${{ inputs.environment }}"
