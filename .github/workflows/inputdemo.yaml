@@ -7,19 +7,22 @@ on:
         description: "Choose the environment"
         required: true
         type: choice
-        option:
-         - dev
-         - qa
-         - prod
-       default: dev
+        options:
+          - dev
+          - qa
+          - prod
+        default: dev
 
-    arifact_tag:
-      description: "chpoose the tag"
+      artifact_tag:
+        description: "Choose the tag"
+        required: true
 
 jobs:
   display-input:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Environment
-        run: echo "the selction is arficat tag is ${{inputs.arifact_tag }} env is ${{ inputs.environment }}"
+      - name: Print Environment and Tag
+        run: |
+          echo "The selected artifact tag is ${{ inputs.artifact_tag }}"
+          echo "The selected environment is ${{ inputs.environment }}"
