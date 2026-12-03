@@ -1,0 +1,17 @@
+name: ifdemo
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  ifdemo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Demo
+        if: github.ref == 'refs/heads/main'
+        run: echo "check the step"
+   
