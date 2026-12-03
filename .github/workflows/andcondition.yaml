@@ -1,1 +1,13 @@
+name: andcondition
 
+on:
+  push:
+    
+jobs:
+  ifdemo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Demo
+        if: github.actor == 'anadu' &&  github.actor == 'kishore'
+        run: echo "check the step"
