@@ -9,5 +9,5 @@ jobs:
 
     steps:
       - name: Run Demo
-        if: github.actor == 'anadu' &&  github.actor == 'kishore'
+        if: github.actor == 'anadu' &&  github.ref == 'refs/heads/main'
         run: echo "check the step"
