@@ -1,0 +1,30 @@
+name: output
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    outputs:
+      version: ${{ steps.step.outputs.version }}
+
+    steps:
+      - name: Step One
+        id: step
+        run: echo "version=1.0.0" >> $GITHUB_OUTPUT
+
+  job2:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the output from job
+        run: echo "We are running the job ${{ needs.build.outputs.version }}"
+
+
+    
+        
+  
+  

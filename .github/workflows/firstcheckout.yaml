@@ -1,0 +1,24 @@
+name: Checkout
+
+on:
+  push:
+env:
+  app_version: "dev"
+  
+  
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    env:
+     app_version: "qa"
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        
+      - name: print the name
+        env:
+          app_version: "prodt"
+        run: echo "the version is $app_version"
+        

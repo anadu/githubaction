@@ -1,0 +1,28 @@
+name: Input
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Choose the environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+        default: dev
+
+      artifact_tag:
+        description: "Choose the tag"
+        required: true
+
+jobs:
+  display-input:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Environment and Tag
+        run: |
+          echo "The selected artifact tag is ${{ inputs.artifact_tag }}"
+          echo "The selected environment is ${{ inputs.environment }}"

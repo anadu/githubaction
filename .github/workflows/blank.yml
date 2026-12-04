@@ -2,9 +2,11 @@ name: prcheck
 
 on:
   pull_request:
+
     types:
       - opened
-      - synchronize
+      - synchronized
+   
 
 jobs:
   build:

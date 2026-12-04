@@ -1,0 +1,13 @@
+name: andcondition
+
+on:
+  push:
+    
+jobs:
+  ifdemo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Demo
+        if: github.actor == 'anadu' &&  github.ref == 'refs/heads/main'
+        run: echo "check the step"
