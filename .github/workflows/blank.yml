@@ -1,19 +1,22 @@
-name: prcherck
+name: prcheck
+
 on:
   pull_request:
     types:
       - opened
       - synchronize
+
 jobs:
   build:
     runs-on: ubuntu-latest
-  steps:
-    - name: build job
-      run: echo "build jnb"
-   deploy:
-     runs-on: ubuntu-latest
-   steps:
-     - name: deploy job
-       run: echo "deploy job"
-    
-    
+
+    steps:
+      - name: Build Job
+        run: echo "build job"
+
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Job
+        run: echo "deploy job"
